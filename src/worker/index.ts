@@ -25,11 +25,13 @@ app.post("/api/quote", async (c) => {
     ["Address", clean(body.address, 300)], ["City", city], ["ZIP", clean(body.zipCode, 20)],
     ["Services", clean(body.services)], ["Property type", clean(body.propertyType)],
     ["Square footage", clean(body.squareFootage)], ["When", clean(body.urgency)],
+    ["Promo code", clean(body.promoCode, 40) || "(none)"], ["Form", clean(body.source, 80) || "Estimate page"],
   ].map(([k, v]) => `${k}: ${v}`);
   const message = String(body.message ?? "").trim().slice(0, 5000);
   const text = `New quote request from floridasunrinse.com\n\n${lines.join("\n")}\n\nMessage:\n${message || "(none)"}\n`;
 
-  const subject = `Florida SunRinse estimate - ${name} - ${city}`;
+  const where = city || clean(body.zipCode, 20);
+  const subject = `Florida SunRinse estimate - ${name}${where ? ` - ${where}` : ""}`;
   const raw = [
     `From: Florida SunRinse Website <${FROM}>`,
     `To: ${TO}`,
@@ -43,6 +45,25 @@ app.post("/api/quote", async (c) => {
     "",
     btoa(unescape(encodeURIComponent(text))).replace(/.{76}/g, "$&\r\n"),
   ].join("\r\n");
+
+  // Optional WhatsApp alert through CallMeBot. It runs only when both secrets are set,
+  // in the background, so a WhatsApp problem never blocks or breaks the email.
+  const waKey = c.env.CALLMEBOT_APIKEY, waPhone = c.env.WHATSAPP_PHONE;
+  if (waKey && waPhone) {
+    const services = clean(body.services, 200);
+    const wa = [
+      "New Florida SunRinse lead",
+      `Name: ${name}`, `Phone: ${phone}`,
+      services && `Services: ${services}`,
+      where && `Area: ${where}`,
+      clean(body.promoCode, 40) && `Promo: ${clean(body.promoCode, 40)}`,
+    ].filter(Boolean).join("\n");
+    const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(waPhone)}&text=${encodeURIComponent(wa)}&apikey=${encodeURIComponent(waKey)}`;
+    c.executionCtx.waitUntil(
+      fetch(url).then((r) => { if (!r.ok) console.error("whatsapp alert failed", r.status); })
+        .catch((err) => console.error("whatsapp alert failed", err)),
+    );
+  }
 
   try {
     await c.env.QUOTE_EMAIL.send(new EmailMessage(FROM, TO, raw));

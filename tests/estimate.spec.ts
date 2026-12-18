@@ -148,10 +148,13 @@ test('mobile menu, service selection, and retired URLs match current scope', asy
   const telLinks = page.locator('a[href^="tel:"]');
   expect(await telLinks.count()).toBeGreaterThan(0);
   for (const href of await telLinks.evaluateAll(els => els.map(e => e.getAttribute('href')))) expect(href).toBe('tel:+18133047815');
-  await expect(page.locator('a[href="sms:+18133047815"]').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Text a photo', exact: true })).toBeVisible();
   await expect(page.locator('body')).not.toContainText(/Maria T|10\+|Fully Insured|5-Star/);
-  await page.getByRole('button', { name: 'Open menu' }).click();
-  await page.getByRole('navigation').getByRole('button', { name: 'Fences', exact: true }).click();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Services', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toHaveAttribute('aria-expanded', 'false');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.goto('/services/fence-cleaning');
   await expect(page.getByRole('heading', { name: 'Fence Cleaning & Surface Care', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Get Your Free Quote', exact: true }).click();
   await expect(page.getByLabel('Fence Cleaning', { exact: true })).toBeChecked();

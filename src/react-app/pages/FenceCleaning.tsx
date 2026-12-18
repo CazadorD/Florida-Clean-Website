@@ -17,7 +17,7 @@ import Footer from "@/react-app/components/Footer";
 import { useScrollAnimation } from "@/react-app/lib/useScrollAnimation";
 
 export default function FenceCleaningPage() {
-  const benefits = ["Fence cleaning, one or both sides", "Removes mildew, algae, and dirt", "Gentle method safe for your fence", "Brings back its original color", "Up-front price, no hidden fees", "Serving Tampa, Riverview, and Brandon"];
+  const benefits = ["Fence cleaning, one or both sides", "Removes mildew, algae, and dirt", "Gentle method safe for your fence", "Brings back its original color", "Up-front price, no hidden fees", "Serving Tampa, Riverview, Brandon, and Apollo Beach"];
 
   const surfaces = [{name: "Vinyl Fences", desc: "Removes green algae and dirt"}, {name: "Wood Fences", desc: "Lifts graying and mildew from the wood"}, {name: "One or Both Sides", desc: "Clean just your side, or the whole fence"}];
 
