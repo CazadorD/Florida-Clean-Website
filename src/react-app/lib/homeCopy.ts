@@ -30,7 +30,7 @@ const en = {
     errSend: "We couldn't send your request.", tryAgain: (phone: string) => `Please try again or call ${phone}.`,
     thanksH: "Got it. Thank you!",
     thanksP: (code: string) => `We will call or text you soon with your price. Your ${code} 15% off is saved with your request.`,
-    thanksFaster: "Want it faster? Text us a photo at",
+    thanksFaster: "Want your price faster? Text a photo of the area to",
   },
   chips: { "Driveway": "Driveway", "Sidewalk or walkway": "Sidewalk", "House washing": "House", "Fence": "Fence", "Concrete sealing": "Sealing", "Not sure yet": "Not sure" } as Record<string, string>,
   marquee: ["Driveways", "Sidewalks", "House washing", "Fences", "Concrete sealing", "Walkways"],
@@ -66,7 +66,7 @@ const en = {
   how: {
     imgAlt: "Pressure washing a sidewalk with a surface cleaner", h: "Easy as one, two, clean",
     steps: [
-      { h: "You tell us", p: "Name, phone and what needs cleaning. A photo by text helps." },
+      { h: "You tell us", p: "Name, phone and what needs cleaning. Texting us a photo helps." },
       { h: "We follow up", p: "We may ask for photos or measurements, then send your price." },
       { h: "We get it done", p: "You approve the price and we pick a time that works for you." },
     ],
@@ -112,7 +112,7 @@ const es: HomeCopy = {
     errSend: "No pudimos enviar su solicitud.", tryAgain: (phone: string) => `Intente de nuevo o llame al ${phone}.`,
     thanksH: "¡Listo, gracias!",
     thanksP: (code: string) => `Le llamaremos o escribiremos pronto con su precio. Su descuento del 15% (${code}) queda guardado con su solicitud.`,
-    thanksFaster: "¿Lo quiere más rápido? Envíenos una foto por texto al",
+    thanksFaster: "¿Quiere su precio más rápido? Mándenos por mensaje de texto una foto del área a limpiar al",
   },
   chips: { "Driveway": "Driveway", "Sidewalk or walkway": "Acera", "House washing": "Casa", "Fence": "Cerca", "Concrete sealing": "Sellado", "Not sure yet": "No sé" },
   marquee: ["Driveways", "Aceras", "Lavado de casas", "Cercas", "Sellado de concreto", "Caminos"],
@@ -148,7 +148,7 @@ const es: HomeCopy = {
   how: {
     imgAlt: "Lavado a presión de una acera con limpiador de superficies", h: "Fácil como uno, dos, limpio",
     steps: [
-      { h: "Usted nos cuenta", p: "Nombre, teléfono y qué necesita limpiar. Una foto por texto ayuda." },
+      { h: "Usted nos cuenta", p: "Nombre, teléfono y qué necesita limpiar. Si nos manda una foto por mensaje de texto, mejor." },
       { h: "Le respondemos", p: "Quizás le pidamos fotos o medidas, y luego le enviamos su precio." },
       { h: "Hacemos el trabajo", p: "Usted aprueba el precio y escogemos el día que le convenga." },
     ],
