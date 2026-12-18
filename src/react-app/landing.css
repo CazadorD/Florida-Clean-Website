@@ -350,3 +350,13 @@
 .lp .strip .ss,.lp .strip .lang{display:none}
 @media(max-width:600px){.lp .nav .lang{display:none}.lp .strip{justify-content:space-between;text-align:left;padding:8px 12px 8px 16px}.lp .strip .sl{display:none}.lp .strip .ss{display:block}
 .lp .strip .lang{display:inline-flex;height:34px;padding:0 12px;color:var(--ink);background:var(--paper);box-shadow:none;font-size:.9rem}}
+/* Brand in normal case; header items never shrink into each other; room for longer Spanish labels. */
+.lp .brand{text-transform:none;letter-spacing:.005em}
+.lp .nav .wrap > *,.lp .nav .links a{flex-shrink:0}
+.lp .nav .lang .ll{display:none}.lp .nav .lang .ls{display:inline}.lp .nav .lang{padding:0 12px}
+@media(max-width:1400px){.lp .nav .phone{display:none}}
+@media(max-width:1200px){.lp .nav .hs{display:none!important}}
+@media(max-width:1020px){.lp .nav .lang{margin-left:auto}}
+.lp:lang(es) .nav .phone{display:none}
+@media(min-width:1021px) and (max-width:1150px){.lp .nav .wrap{gap:20px}.lp .links{gap:20px}}
+@media(max-width:360px){.lp .nav .wrap{gap:8px}.lp .nav .btn{padding:0 12px}.lp .strip .lang{padding:0 9px}.lp .nav .brand{gap:8px}.lp .nav .brand svg{width:32px;height:32px}.lp .burger{width:42px;height:42px}}
