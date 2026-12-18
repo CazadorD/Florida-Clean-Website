@@ -398,3 +398,8 @@
 .lp .lg-intro{font-size:1.08rem}
 .lp .lg-ask .btn{width:100%}
 .lp .lg-ask .acts{width:100%}}
+/* Footer: privacy and terms on their own row, apart from the section links */
+.lp footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:4px;padding-top:20px;border-top:1px solid rgb(255 255 255 / .14);font-size:.85rem}
+.lp footer .legal span{margin-right:auto;color:var(--on-dark-mute)}
+.lp footer .legal a{color:var(--on-dark-mute)}
+@media(max-width:600px){.lp footer .legal span{flex-basis:100%;margin:0}}

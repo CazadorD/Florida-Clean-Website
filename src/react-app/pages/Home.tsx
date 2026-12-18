@@ -447,7 +447,8 @@ export default function HomePage({ lang = "en" }: { lang?: Lang }) {
             <a className="brand" href="#top">Florida SunRinse</a>
             <p>{t.footer.operated} {BUSINESS.legalName}.</p>
           </div>
-          <nav aria-label={t.footer.aria}><a href="#services">{t.footer.services}</a><a href="#work">{t.footer.work}</a><a href="#quote">{t.footer.quote}</a><Link to={LEGAL_PATHS[lang].privacy}>{t.footer.privacy}</Link><Link to={LEGAL_PATHS[lang].terms}>{t.footer.terms}</Link></nav>
+          <nav aria-label={t.footer.aria}><a href="#services">{t.footer.services}</a><a href="#work">{t.footer.work}</a><a href="#quote">{t.footer.quote}</a></nav>
+          <div className="legal"><span>© {new Date().getFullYear()} Florida SunRinse</span><Link to={LEGAL_PATHS[lang].privacy}>{t.footer.privacy}</Link><Link to={LEGAL_PATHS[lang].terms}>{t.footer.terms}</Link></div>
         </div>
       </footer>
 

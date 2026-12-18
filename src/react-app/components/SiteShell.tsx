@@ -81,7 +81,8 @@ export default function SiteShell({ lang, title, description, switchHref, childr
             <Link className="brand" to={home}>Florida SunRinse</Link>
             <p>{t.footer.operated} {BUSINESS.legalName}.</p>
           </div>
-          <nav aria-label={t.footer.aria}><a href={sec("services")}>{t.footer.services}</a><a href={sec("work")}>{t.footer.work}</a><a href={sec("quote")}>{t.footer.quote}</a><Link to={legal.privacy}>{t.footer.privacy}</Link><Link to={legal.terms}>{t.footer.terms}</Link></nav>
+          <nav aria-label={t.footer.aria}><a href={sec("services")}>{t.footer.services}</a><a href={sec("work")}>{t.footer.work}</a><a href={sec("quote")}>{t.footer.quote}</a></nav>
+          <div className="legal"><span>© {new Date().getFullYear()} Florida SunRinse</span><Link to={legal.privacy}>{t.footer.privacy}</Link><Link to={legal.terms}>{t.footer.terms}</Link></div>
         </div>
       </footer>
 
