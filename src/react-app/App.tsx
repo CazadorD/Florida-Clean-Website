@@ -4,8 +4,7 @@ import DrivewayPage from "@/react-app/pages/Driveway";
 import HouseWashingPage from "@/react-app/pages/HouseWashing";
 import FenceCleaningPage from "@/react-app/pages/FenceCleaning";
 import EstimatePage from "@/react-app/pages/Estimate";
-import Privacy from "@/react-app/pages/Privacy";
-import Terms from "@/react-app/pages/Terms";
+import { Privacy, Terms } from "@/react-app/pages/Legal";
 import Unavailable from "@/react-app/pages/Unavailable";
 import ScrollToTop from "@/react-app/components/ScrollToTop";
 import ServicePage from "@/react-app/pages/ServicePage";
@@ -25,6 +24,8 @@ export default function App() {
   <Route path="/estimate" element={<EstimatePage />} />
   <Route path="/privacy" element={<Privacy />} />
   <Route path="/terms" element={<Terms />} />
+  <Route path="/es/privacidad" element={<Privacy lang="es" />} />
+  <Route path="/es/terminos" element={<Terms lang="es" />} />
   <Route path="*" element={<Unavailable />} />
  </Routes></Router>;
 }
