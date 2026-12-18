@@ -10,7 +10,7 @@ export default function Terms() {
     <h1 className="text-4xl font-black">Terms of Service</h1>
     <p className="mt-2 text-sm text-muted-foreground">Last updated: {updated}</p>
     <div className="mt-8 space-y-6 leading-relaxed text-muted-foreground">
-      <p>These terms apply to exterior cleaning services provided by {BUSINESS.name}, operated by {BUSINESS.legalName} ("we", "us"), in Tampa, Riverview, Brandon and nearby areas. By requesting a quote or booking a service, you agree to these terms.</p>
+      <p>These terms apply to exterior cleaning services provided by {BUSINESS.name}, operated by {BUSINESS.legalName} ("we", "us"), in Tampa, Riverview, Brandon, Apollo Beach and nearby areas. By requesting a quote or booking a service, you agree to these terms.</p>
 
       <h2 className="text-xl font-bold text-foreground">Quotes</h2>
       <p>Quotes are free and are based on the information and photos you provide or on our on-site review. A quote is valid for 30 days. If the area, surface or condition is different from what was described, we will tell you before starting and give you an updated price. No extra work is done without your approval.</p>

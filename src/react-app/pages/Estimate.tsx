@@ -475,7 +475,7 @@ export default function EstimatePage() {
                 <h3 className="font-black text-foreground text-lg mb-5">Why Choose Florida SunRinse?</h3>
                 <div className="space-y-4">
                   {[
-                    { icon: Clock, label: "Local Service", desc: "Serving Tampa, Riverview, and Brandon", color: "text-primary", bg: "bg-primary/10" },
+                    { icon: Clock, label: "Local Service", desc: "Serving Tampa, Riverview, Brandon, and Apollo Beach", color: "text-primary", bg: "bg-primary/10" },
                     { icon: Shield, label: "Right Method", desc: "Safe cleaning for every surface", color: "text-secondary", bg: "bg-secondary/10" },
                     { icon: CheckCircle2, label: "No Hidden Fees", desc: "Transparent pricing, no surprises", color: "text-accent", bg: "bg-accent/10" },
                     { icon: Sparkles, label: "Fast Response", desc: "We get back to you quickly with your quote", color: "text-yellow-500", bg: "bg-yellow-50" },

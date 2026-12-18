@@ -24,7 +24,7 @@ export default function DrivewayPage() {
 
   const surfaces = [{ name: "Concrete Driveways", desc: "Bright, clean concrete that boosts curb appeal" }, { name: "Sidewalks", desc: "Safer, less slippery paths around your home" }, { name: "Walkways", desc: "A fresh look for the path to your front door" }];
 
-  const process = [{step: "01", title: "Share Your Project", desc: "Tell us what needs cleaning in Tampa, Riverview, or Brandon."}, {step: "02", title: "Free Quote", desc: "We send you a clear price, with no hidden fees."}, {step: "03", title: "Pick Your Day", desc: "We schedule a time that works for you."}, {step: "04", title: "Cleaning & Review", desc: "We clean, then walk the results with you."}];
+  const process = [{step: "01", title: "Share Your Project", desc: "Tell us what needs cleaning in Tampa, Riverview, Brandon, or Apollo Beach."}, {step: "02", title: "Free Quote", desc: "We send you a clear price, with no hidden fees."}, {step: "03", title: "Pick Your Day", desc: "We schedule a time that works for you."}, {step: "04", title: "Cleaning & Review", desc: "We clean, then walk the results with you."}];
 
   useScrollAnimation();
 
@@ -174,7 +174,7 @@ export default function DrivewayPage() {
                 { value: "Driveways", label: "Like-New Concrete", color: "from-secondary to-orange-500" },
                 { value: "Walkways", label: "Safer, Cleaner Paths", color: "from-primary to-teal-500" },
                 { value: "Free", label: "No-Obligation Quotes", color: "from-accent to-pink-500" },
-                { value: "Local", label: "Tampa · Riverview · Brandon", color: "from-violet-500 to-purple-600" },
+                { value: "Local", label: "Tampa · Riverview · Brandon · Apollo Beach", color: "from-violet-500 to-purple-600" },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-lg border border-border animate-on-scroll card-lift">
                   <div className={`text-2xl sm:text-3xl font-black bg-gradient-to-r ${stat.color} bg-clip-text text-transparent mb-1 sm:mb-2`}>

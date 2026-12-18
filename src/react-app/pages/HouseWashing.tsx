@@ -17,7 +17,7 @@ import Footer from "@/react-app/components/Footer";
 import { useScrollAnimation } from "@/react-app/lib/useScrollAnimation";
 
 export default function HouseWashingPage() {
-  const benefits = ["Complete exterior house washing", "Removes mildew, algae, and dirt", "Gentle method safe for your siding", "Brings back its original color", "Up-front price, no hidden fees", "Serving Tampa, Riverview, and Brandon"];
+  const benefits = ["Complete exterior house washing", "Removes mildew, algae, and dirt", "Gentle method safe for your siding", "Brings back its original color", "Up-front price, no hidden fees", "Serving Tampa, Riverview, Brandon, and Apollo Beach"];
 
   const surfaces = [{name: "Vinyl Siding", desc: "Removes green algae and dirt streaks"}, {name: "Stucco", desc: "Gentle soft wash that restores its color"}, {name: "Brick & Block", desc: "Lifts grime and mildew from the surface"}, {name: "Wood & Painted Siding", desc: "Low-pressure cleaning that protects the paint"}];
 
