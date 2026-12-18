@@ -102,7 +102,7 @@ const es: HomeCopy = {
   lede: "Lavado a presión que le devuelve la vida a su concreto, sus paredes y su cerca.",
   facts: ["15% de descuento en su primera limpieza", "Cotización gratis y sin compromiso", "Precio acordado antes de empezar", "Tampa, Riverview, Brandon y Apollo Beach"],
   textPhoto: "Envíenos una foto",
-  burst: { off: "menos", small: "1ª limpieza" },
+  burst: { off: "off", small: "1ª limpieza" },
   quoteH: "Cotización gratis + 15%",
   quoteP: "Su primera limpieza, en pocos pasos. ¿Prefiere hablar?",
   form: {
@@ -142,7 +142,7 @@ const es: HomeCopy = {
     { title: "Sellado", text: "Un sellador penetrante ayuda al concreto limpio a repeler el agua y las manchas nuevas. Sin brillo.", go: "Cotizar sellado" },
   ],
   coupon: {
-    off: "menos", h: "15% de descuento en su primera limpieza", p: "Para clientes nuevos. Use este código al pedir su cotización:",
+    off: "off", h: "15% de descuento en su primera limpieza", p: "Para clientes nuevos. Use este código al pedir su cotización:",
     copy: "Copiar", copied: "Copiado", code: "Código:", cta: "Quiero mi 15%", orCall: "o llame al",
   },
   how: {
@@ -156,7 +156,7 @@ const es: HomeCopy = {
   close: {
     kick: "¿Listo para que brille como el primer día?", h: "Lavado", hSpan: "a presión",
     list: ["Driveways", "Aceras", "Lavado de casas", "Cercas", "Caminos", "Sellado de concreto"],
-    cta: "Quiero mi 15%", badgeOff: "menos", badgeSmall: "primera limpieza",
+    cta: "Quiero mi 15%", badgeOff: "off", badgeSmall: "primera limpieza",
     callToday: "Llame o escriba hoy", useCode: "Use el código", serving: "Servimos en", towns: "Tampa, Riverview, Brandon y Apollo Beach",
   },
   footer: { operated: "Operado por", aria: "Pie de página", services: "Servicios", work: "Nuestro trabajo", quote: "Cotización gratis", privacy: "Privacidad", terms: "Términos del servicio" },
