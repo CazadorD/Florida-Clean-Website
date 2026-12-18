@@ -57,3 +57,37 @@ test('home form shows the server error and keeps what was typed', async ({ page 
   await expect(form.getByRole('alert')).toContainText('call (813) 304-7815');
   await expect(form.getByLabel('Name')).toHaveValue('Test Owner');
 });
+
+test('Spanish page is reachable from the visible switch and sends the language with the lead', async ({ page }) => {
+  const bodies: Record<string, unknown>[] = [];
+  await page.route(endpoint, route => {
+    bodies.push(route.request().postDataJSON());
+    return route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+  });
+  await page.goto('/');
+  await page.locator('header').getByRole('link', { name: 'Ver en español' }).click();
+  await expect(page).toHaveURL(/\/es$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('¿Driveway sucio?');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  const form = page.locator('#quote');
+  await form.getByLabel('Nombre').fill('Cliente Prueba');
+  await form.getByLabel('Teléfono').fill('(202) 555-0100');
+  await form.getByRole('checkbox', { name: 'Cerca' }).check();
+  await form.getByRole('button', { name: 'Quiero mi 15%' }).click();
+  await expect(form.getByRole('status')).toContainText('gracias');
+  expect(bodies).toHaveLength(1);
+  expect(bodies[0]).toMatchObject({ name: 'Cliente Prueba', services: 'Fence', promoCode: 'SUNRINSE15', language: 'Spanish' });
+  await page.locator('header').getByRole('link', { name: 'View in English' }).click();
+  await expect(page).toHaveURL(/127\.0\.0\.1:5173\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Dirty driveway?');
+});
+
+test('the language switch is visible on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Ver en español' }).first()).toBeVisible();
+  await page.goto('/es');
+  await expect(page.getByRole('link', { name: 'View in English' }).first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});

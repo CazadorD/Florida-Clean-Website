@@ -14,6 +14,7 @@ const sealing = SERVICES.find(s => s.id === "sealing")!;
 export default function App() {
  return <Router><ScrollToTop /><Routes>
   <Route path="/" element={<HomePage />} />
+  <Route path="/es" element={<HomePage lang="es" />} />
   <Route path="/services/driveway-sidewalk" element={<DrivewayPage />} />
   <Route path="/services/driveway-cleaning" element={<DrivewayPage />} />
   <Route path="/services/sidewalk-cleaning" element={<DrivewayPage />} />

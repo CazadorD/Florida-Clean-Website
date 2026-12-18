@@ -25,13 +25,13 @@ app.post("/api/quote", async (c) => {
     ["Address", clean(body.address, 300)], ["City", city], ["ZIP", clean(body.zipCode, 20)],
     ["Services", clean(body.services)], ["Property type", clean(body.propertyType)],
     ["Square footage", clean(body.squareFootage)], ["When", clean(body.urgency)],
-    ["Promo code", clean(body.promoCode, 40) || "(none)"], ["Form", clean(body.source, 80) || "Estimate page"],
+    ["Promo code", clean(body.promoCode, 40) || "(none)"], ["Language", clean(body.language, 20) || "English"], ["Form", clean(body.source, 80) || "Estimate page"],
   ].map(([k, v]) => `${k}: ${v}`);
   const message = String(body.message ?? "").trim().slice(0, 5000);
   const text = `New quote request from floridasunrinse.com\n\n${lines.join("\n")}\n\nMessage:\n${message || "(none)"}\n`;
 
   const where = city || clean(body.zipCode, 20);
-  const subject = `Florida SunRinse estimate - ${name}${where ? ` - ${where}` : ""}`;
+  const subject = `Florida SunRinse estimate - ${name}${where ? ` - ${where}` : ""}${clean(body.language, 20) === "Spanish" ? " (Español)" : ""}`;
   const raw = [
     `From: Florida SunRinse Website <${FROM}>`,
     `To: ${TO}`,
@@ -57,6 +57,7 @@ app.post("/api/quote", async (c) => {
       services && `Services: ${services}`,
       where && `Area: ${where}`,
       clean(body.promoCode, 40) && `Promo: ${clean(body.promoCode, 40)}`,
+      clean(body.language, 20) === "Spanish" && "Idioma: Español",
     ].filter(Boolean).join("\n");
     const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(waPhone)}&text=${encodeURIComponent(wa)}&apikey=${encodeURIComponent(waKey)}`;
     c.executionCtx.waitUntil(
