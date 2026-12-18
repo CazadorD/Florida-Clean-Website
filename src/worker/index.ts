@@ -20,15 +20,16 @@ app.post("/api/quote", async (c) => {
   const email = clean(body.email, 200);
   const city = clean(body.city, 120);
 
+  // Only fields the visitor filled in; services and language are always shown.
   const lines = [
-    ["Name", name], ["Phone", phone], ["Email", email || "(not provided)"],
+    ["Name", name], ["Phone", phone], ["Email", email],
     ["Address", clean(body.address, 300)], ["City", city], ["ZIP", clean(body.zipCode, 20)],
-    ["Services", clean(body.services)], ["Property type", clean(body.propertyType)],
+    ["Services", clean(body.services) || "(none selected)"], ["Property type", clean(body.propertyType)],
     ["Square footage", clean(body.squareFootage)], ["When", clean(body.urgency)],
-    ["Promo code", clean(body.promoCode, 40) || "(none)"], ["Language", clean(body.language, 20) || "English"], ["Form", clean(body.source, 80) || "Estimate page"],
-  ].map(([k, v]) => `${k}: ${v}`);
+    ["Promo code", clean(body.promoCode, 40)], ["Language", clean(body.language, 20) || "English"],
+  ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
   const message = String(body.message ?? "").trim().slice(0, 5000);
-  const text = `New quote request from floridasunrinse.com\n\n${lines.join("\n")}\n\nMessage:\n${message || "(none)"}\n`;
+  const text = `New quote request from floridasunrinse.com\n\n${lines.join("\n")}\n${message ? `\nMessage:\n${message}\n` : ""}`;
 
   const where = city || clean(body.zipCode, 20);
   const subject = `Florida SunRinse estimate - ${name}${where ? ` - ${where}` : ""}${clean(body.language, 20) === "Spanish" ? " (Español)" : ""}`;
