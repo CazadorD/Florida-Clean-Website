@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type M
 import { Link } from "react-router";
 import { BUSINESS } from "@/react-app/lib/business";
 import { HOME_COPY, type HomeCopy, type Lang } from "@/react-app/lib/homeCopy";
+import { LEGAL_PATHS } from "@/react-app/components/SiteShell";
 import "@/react-app/landing.css";
 
 const PROMO = "SUNRINSE15";
@@ -238,6 +239,14 @@ export default function HomePage({ lang = "en" }: { lang?: Lang }) {
     return () => { html.style.scrollPaddingTop = prev.pad; html.style.scrollBehavior = prev.beh; };
   }, []);
 
+  // Arriving from another page with a #section link: scroll there once the page is drawn.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const tm = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 50);
+    return () => clearTimeout(tm);
+  }, []);
+
   // Scrollspy for the menu, and the back-to-top button.
   useEffect(() => {
     const onScroll = () => {
@@ -438,7 +447,8 @@ export default function HomePage({ lang = "en" }: { lang?: Lang }) {
             <a className="brand" href="#top">Florida SunRinse</a>
             <p>{t.footer.operated} {BUSINESS.legalName}.</p>
           </div>
-          <nav aria-label={t.footer.aria}><a href="#services">{t.footer.services}</a><a href="#work">{t.footer.work}</a><a href="#quote">{t.footer.quote}</a><Link to="/privacy">{t.footer.privacy}</Link><Link to="/terms">{t.footer.terms}</Link></nav>
+          <nav aria-label={t.footer.aria}><a href="#services">{t.footer.services}</a><a href="#work">{t.footer.work}</a><a href="#quote">{t.footer.quote}</a></nav>
+          <div className="legal"><span>© {new Date().getFullYear()} Florida SunRinse</span><Link to={LEGAL_PATHS[lang].privacy}>{t.footer.privacy}</Link><Link to={LEGAL_PATHS[lang].terms}>{t.footer.terms}</Link></div>
         </div>
       </footer>
 
