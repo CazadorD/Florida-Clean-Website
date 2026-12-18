@@ -66,6 +66,29 @@ app.post("/api/quote", async (c) => {
     );
   }
 
+  // Optional phone push alert through ntfy (free app). Runs only when the NTFY_TOPIC secret is set,
+  // in the background, so it never blocks or breaks the email. Keep the topic name secret.
+  const topic = c.env.NTFY_TOPIC;
+  if (topic) {
+    const services = clean(body.services, 200);
+    const lang = clean(body.language, 20);
+    const note = [
+      `${name} - ${phone}`,
+      services && `Services: ${services}`,
+      where && `Area: ${where}`,
+      clean(body.promoCode, 40) && `Promo: ${clean(body.promoCode, 40)}`,
+      lang === "Spanish" && "Idioma: Español",
+    ].filter(Boolean).join("\n");
+    c.executionCtx.waitUntil(
+      fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+        method: "POST",
+        headers: { Title: "New quote request - Florida SunRinse", Priority: "high", Tags: "bell", Click: `tel:${phone.replace(/[^\d+]/g, "")}` },
+        body: note,
+      }).then((r) => { if (!r.ok) console.error("ntfy alert failed", r.status); })
+        .catch((err) => console.error("ntfy alert failed", err)),
+    );
+  }
+
   try {
     await c.env.QUOTE_EMAIL.send(new EmailMessage(FROM, TO, raw));
   } catch (err) {
