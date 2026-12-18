@@ -103,7 +103,7 @@ const es: HomeCopy = {
   facts: ["15% de descuento en su primera limpieza", "Cotización gratis y sin compromiso", "Precio acordado antes de empezar", "Tampa, Riverview, Brandon y Apollo Beach"],
   textPhoto: "Envíenos una foto",
   burst: { off: "off", small: "1ª limpieza" },
-  quoteH: "Cotización gratis + 15%",
+  quoteH: "Cotización gratis + 15% OFF",
   quoteP: "Su primera limpieza, en pocos pasos. ¿Prefiere hablar?",
   form: {
     name: "Nombre", phone: "Teléfono", legend: "¿Qué necesita limpiar?", legendSmall: "Elija uno o más", zip: "Código postal",
