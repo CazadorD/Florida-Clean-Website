@@ -7,4 +7,6 @@ interface Env {
   WHATSAPP_PHONE?: string;
   /** Optional: secret ntfy topic for phone push alerts (wrangler secret). */
   NTFY_TOPIC?: string;
+  /** Optional: ntfy.sh access token, so alerts are not rate-limited by shared Worker IPs (wrangler secret). */
+  NTFY_TOKEN?: string;
 }

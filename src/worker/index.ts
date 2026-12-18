@@ -83,9 +83,13 @@ app.post("/api/quote", async (c) => {
     c.executionCtx.waitUntil(
       fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
         method: "POST",
-        headers: { Title: "New quote request - Florida SunRinse", Priority: "high", Tags: "bell", Click: `tel:${phone.replace(/[^\d+]/g, "")}` },
+        headers: {
+          Title: "New quote request - Florida SunRinse", Priority: "high", Tags: "bell", Click: `tel:${phone.replace(/[^\d+]/g, "")}`,
+          // ntfy.sh limits anonymous requests per IP, and Workers share IPs, so send with the owner's ntfy access token.
+          ...(c.env.NTFY_TOKEN ? { Authorization: `Bearer ${c.env.NTFY_TOKEN}` } : {}),
+        },
         body: note,
-      }).then((r) => { if (!r.ok) console.error("ntfy alert failed", r.status); })
+      }).then(async (r) => { if (!r.ok) console.error("ntfy alert failed", r.status, (await r.text().catch(() => "")).slice(0, 200)); })
         .catch((err) => console.error("ntfy alert failed", err)),
     );
   }
