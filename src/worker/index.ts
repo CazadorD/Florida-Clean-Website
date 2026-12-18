@@ -58,7 +58,7 @@ app.post("/api/quote", async (c) => {
       services && `Services: ${services}`,
       where && `Area: ${where}`,
       clean(body.promoCode, 40) && `Promo: ${clean(body.promoCode, 40)}`,
-      clean(body.language, 20) === "Spanish" && "Idioma: Español",
+      `Language: ${clean(body.language, 20) || "English"}`,
     ].filter(Boolean).join("\n");
     const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(waPhone)}&text=${encodeURIComponent(wa)}&apikey=${encodeURIComponent(waKey)}`;
     c.executionCtx.waitUntil(
@@ -78,7 +78,7 @@ app.post("/api/quote", async (c) => {
       services && `Services: ${services}`,
       where && `Area: ${where}`,
       clean(body.promoCode, 40) && `Promo: ${clean(body.promoCode, 40)}`,
-      lang === "Spanish" && "Idioma: Español",
+      `Language: ${lang || "English"}`,
     ].filter(Boolean).join("\n");
     c.executionCtx.waitUntil(
       fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
