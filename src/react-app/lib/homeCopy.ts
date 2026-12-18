@@ -154,7 +154,7 @@ const es: HomeCopy = {
     ],
   },
   close: {
-    kick: "¿Listo para que brille como el primer día?", h: "Lavado", hSpan: "a presión",
+    kick: "¿Listo para que brille como el primer día?", h: "Pressure", hSpan: "washing",
     list: ["Driveways", "Aceras", "Lavado de casas", "Cercas", "Caminos", "Sellado de concreto"],
     cta: "Quiero mi 15%", badgeOff: "off", badgeSmall: "primera limpieza",
     callToday: "Llame o escriba hoy", useCode: "Use el código", serving: "Servimos en", towns: "Tampa, Riverview, Brandon y Apollo Beach",
