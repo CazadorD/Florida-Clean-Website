@@ -239,11 +239,18 @@ export default function HomePage({ lang = "en" }: { lang?: Lang }) {
     return () => { html.style.scrollPaddingTop = prev.pad; html.style.scrollBehavior = prev.beh; };
   }, []);
 
-  // Arriving from another page with a #section link: scroll there once the page is drawn.
+  // A refresh always starts at the top, with no animated scroll back down.
+  // Arriving from another page with a #section link jumps straight to that section.
   useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const id = window.location.hash.slice(1);
-    if (!id) return;
-    const tm = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 50);
+    if (nav?.type === "reload" || !id) {
+      if (id) history.replaceState(null, "", window.location.pathname + window.location.search);
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      return;
+    }
+    const tm = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" as ScrollBehavior }), 50);
     return () => clearTimeout(tm);
   }, []);
 
