@@ -403,3 +403,5 @@
 .lp footer .legal span{margin-right:auto;color:var(--on-dark-mute)}
 .lp footer .legal a{color:var(--on-dark-mute)}
 @media(max-width:600px){.lp footer .legal span{flex-basis:100%;margin:0}}
+/* Yellow 15% star: same star, "first cleaning" on two short lines so it stays inside the points */
+.lp:lang(en) .burst small{width:5.6em;margin:3px auto 0;line-height:1.05;white-space:normal}
