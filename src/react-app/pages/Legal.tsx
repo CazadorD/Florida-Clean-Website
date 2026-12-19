@@ -168,6 +168,12 @@ const terms: Record<Lang, Doc> = {
   },
 };
 
+// Titles and descriptions for the pages built ahead of time (entry-server.tsx).
+export const LEGAL_META = {
+  privacy: { en: { title: privacy.en.title, description: privacy.en.description }, es: { title: privacy.es.title, description: privacy.es.description } },
+  terms: { en: { title: terms.en.title, description: terms.en.description }, es: { title: terms.es.title, description: terms.es.description } },
+};
+
 function LegalPage({ doc, lang, switchHref }: { doc: Doc; lang: Lang; switchHref: string }) {
   return (
     <SiteShell lang={lang} title={doc.title} description={doc.description} switchHref={switchHref}>

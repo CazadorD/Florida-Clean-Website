@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Navigate, Routes, Route } from "react-router";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router";
 import HomePage from "@/react-app/pages/Home";
 import DrivewayPage from "@/react-app/pages/Driveway";
 import HouseWashingPage from "@/react-app/pages/HouseWashing";
@@ -10,8 +10,9 @@ import ScrollToTop from "@/react-app/components/ScrollToTop";
 import ServicePage from "@/react-app/pages/ServicePage";
 import { SERVICES } from "@/react-app/lib/business";
 const sealing = SERVICES.find(s => s.id === "sealing")!;
-export default function App() {
- return <Router><ScrollToTop /><Routes>
+// The routes on their own, so the build can also render each page to HTML (entry-server.tsx).
+export function AppRoutes() {
+ return <><ScrollToTop /><Routes>
   <Route path="/" element={<HomePage />} />
   <Route path="/es" element={<HomePage lang="es" />} />
   <Route path="/services/driveway-sidewalk" element={<DrivewayPage />} />
@@ -27,5 +28,9 @@ export default function App() {
   <Route path="/es/privacidad" element={<Privacy lang="es" />} />
   <Route path="/es/terminos" element={<Terms lang="es" />} />
   <Route path="*" element={<Unavailable />} />
- </Routes></Router>;
+ </Routes></>;
+}
+
+export default function App() {
+ return <BrowserRouter><AppRoutes /></BrowserRouter>;
 }
